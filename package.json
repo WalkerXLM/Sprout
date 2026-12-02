@@ -1,0 +1,36 @@
+{
+  "name": "sprout",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Self-custody gamified Stellar portfolio: assets grow and wilt with their market price.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alan Lopez",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VindWalker/Sprout.git"
+  },
+  "homepage": "https://github.com/VindWalker/Sprout#readme",
+  "bugs": {
+    "url": "https://github.com/VindWalker/Sprout/issues"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "verify:reflector": "node verify/reflector-cex.mjs",
+    "verify:reflector:assets": "node verify/reflector-assets.mjs",
+    "verify:soroswap": "node verify/soroswap-testnet.mjs",
+    "verify:pool": "node verify/soroswap-pool.mjs",
+    "verify:reserves": "node verify/soroswap-reserves.mjs"
+  },
+  "dependencies": {
+    "@creit.tech/stellar-wallets-kit": "^2.8.0",
+    "@openzeppelin/relayer-plugin-channels": "^0.21.1",
+    "@reflector/contract-client": "^2.2.0",
+    "@soroswap/sdk": "^0.5.1",
+    "@stellar/stellar-sdk": "^17.4.0",
+    "passkey-kit": "^0.20.1",
+    "smart-account-kit": "^0.11.0"
+  }
+}
