@@ -4,10 +4,10 @@ A self-custody, gamified Stellar portfolio. Buying an asset plants a seed; selli
 harvests it. Each plant grows or wilts with the asset's market price against the
 price the user planted at.
 
-**Status: pre-implementation.** The testnet dependencies were verified on
-2026-12-02 and the evidence is in [`docs/testnet-readiness.md`](docs/testnet-readiness.md).
-The garden app and the `sprout-growth` / `sprout-plants` packages are the
-deliverables of the Instawards sprint.
+**Status: in development.** [`sprout-growth`](packages/growth/README.md) works against
+testnet and is not on npm yet. The garden app and `sprout-plants` are not started. The
+testnet dependencies were verified on 2026-12-02 and the evidence is in
+[`docs/testnet-readiness.md`](docs/testnet-readiness.md).
 
 ## What is verified
 
@@ -25,17 +25,27 @@ Full addresses, prices and raw output: [`docs/testnet-readiness.md`](docs/testne
 ## Repository layout
 
 ```
-docs/        testnet readiness and product notes
-verify/      reproduction scripts for every testnet check
+docs/                 testnet readiness and product notes
+packages/growth/      sprout-growth: positions, cost basis, Reflector, plant state
+verify/               reproduction scripts for every testnet check
 ```
 
 Planned:
 
 ```
 app/                  PWA garden app (testnet)
-packages/growth/      sprout-growth: positions, cost basis, Reflector, plant state
 packages/plants/      sprout-plants: <Plant/> and <Garden/>
 examples/             minimal integration used in CI
+```
+
+## Develop
+
+```bash
+npm install
+npm run typecheck
+npm run build
+npm test                # offline
+npm run test:testnet    # live testnet
 ```
 
 ## Reproduce the checks

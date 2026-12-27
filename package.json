@@ -4,6 +4,9 @@
   "private": true,
   "description": "Self-custody gamified Stellar portfolio: assets grow and wilt with their market price.",
   "type": "module",
+  "workspaces": [
+    "packages/*"
+  ],
   "license": "MIT",
   "author": "Alan Lopez",
   "repository": {
@@ -18,6 +21,10 @@
     "node": ">=22.12.0"
   },
   "scripts": {
+    "build": "npm run build --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "test": "npm run test --workspaces --if-present",
+    "test:testnet": "npm run test:testnet --workspaces --if-present",
     "verify:reflector": "node verify/reflector-cex.mjs",
     "verify:reflector:assets": "node verify/reflector-assets.mjs",
     "verify:soroswap": "node verify/soroswap-testnet.mjs",

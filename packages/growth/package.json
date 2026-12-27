@@ -1,0 +1,36 @@
+{
+  "name": "sprout-growth",
+  "version": "0.1.0",
+  "description": "Turn a Stellar Testnet wallet's swaps and live Reflector prices into plant states.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Alan Lopez",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/WalkerXLM/Sprout.git",
+    "directory": "packages/growth"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "files": [
+    "dist"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run --dir test",
+    "test:testnet": "vitest run --dir testnet"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  }
+}
