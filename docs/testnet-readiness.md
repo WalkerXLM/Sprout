@@ -119,9 +119,15 @@ swaps in both directions through the Soroswap router, called directly without th
 - The account checks one context rule per authorized call, so a swap needs two rule ids: one
   for the router call and one for the token transfer inside it.
 
+## Sponsored fees (2026-12-27)
+
+Stellar Channels paid the network fee of two calls sent through `packages/relay`, the
+Cloudflare Worker that keeps the key: a [smart account creation](https://stellar.expert/explorer/testnet/tx/454f52ce3c051f8c4a467096d47db60e623045da074113ff906ba9e084e14508)
+and a [planting of 5 USDC](https://stellar.expert/explorer/testnet/tx/a51ce5065e6c82cb27d11ce23f102fdd5bf21246155a553731a509564e7a39c8).
+The Worker ran locally. It only sponsors catalog swaps and Sprout smart accounts.
+
 ## Not verified yet
 
 - A third catalog asset beyond XLM and USDC.
 - A swap signed with a passkey held by a real device.
-- A Stellar Channels API key and one sponsored transaction.
 - Soroban RPC event retention on the specific provider used by the app.
