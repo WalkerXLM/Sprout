@@ -81,7 +81,7 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
-it.each(["/", "/jardin", "/historial", "/plantar", "/cosechar/x", "/fondear", "/nada"])(
+it.each(["/", "/entrar", "/jardin", "/historial", "/plantar", "/cosechar/x", "/fondear", "/nada"])(
   "labels %s as Stellar Testnet",
   async (path) => {
     open(path);
@@ -95,7 +95,7 @@ describe("onboarding", () => {
   it("creates the garden and shows success only once the network confirms", async () => {
     let confirm!: (value: Created) => void;
     const create = vi.fn(() => new Promise<Created>((r) => (confirm = r)));
-    open("/", fakeWallet(null, { create }));
+    open("/entrar", fakeWallet(null, { create }));
     await user.click(await screen.findByRole("button", { name: /crear mi jardín con passkey/i }));
     expect(create).toHaveBeenCalledOnce();
     expect(screen.queryByText(/tu jardín ya existe/i)).toBeNull();
@@ -110,21 +110,21 @@ describe("onboarding", () => {
     const create = vi.fn(async () => {
       throw new DOMException("no", "NotAllowedError");
     });
-    open("/", fakeWallet(null, { create }));
+    open("/entrar", fakeWallet(null, { create }));
     await user.click(await screen.findByRole("button", { name: /crear mi jardín/i }));
     expect((await screen.findByRole("alert")).textContent).toMatch(/cancelaste/i);
-    expect(location.pathname).toBe("/");
+    expect(location.pathname).toBe("/entrar");
   });
 
   it("disables creation when the wallet cannot load", async () => {
-    history.replaceState(null, "", "/");
+    history.replaceState(null, "", "/entrar");
     render(<App loadWallet={() => Promise.reject(new Error("chunk"))} />);
     await screen.findByText(/no pudimos cargar la billetera/i);
     expect(unavailable(screen.getByRole("button", { name: /crear mi jardín/i }))).toBe(true);
   });
 
   it("goes to the garden of a returning user", async () => {
-    open("/", fakeWallet(ACCOUNT));
+    open("/entrar", fakeWallet(ACCOUNT));
     await waitFor(() => expect(location.pathname).toBe("/jardin"));
   });
 
@@ -142,7 +142,7 @@ describe("onboarding", () => {
 
 describe("read-only garden", () => {
   const enter = async (address: string) => {
-    open("/");
+    open("/entrar");
     await user.click(await screen.findByText(/ver un jardín con su dirección/i));
     await user.type(screen.getByLabelText(/dirección/i), address);
     await user.click(screen.getByRole("button", { name: /ver jardín/i }));
@@ -179,7 +179,7 @@ describe("read-only garden", () => {
 
 describe("demo", () => {
   it("shows every state under a clear label", async () => {
-    open("/");
+    open("/entrar");
     await user.click(await screen.findByRole("button", { name: /ver demostración/i }));
     expect(screen.getByText(/demostración: estos datos son inventados/i)).toBeTruthy();
     for (const label of ["Florece", "Crece", "Brote", "Marchita", "Podrida", "Dormida"]) {
@@ -348,5 +348,36 @@ describe("while the network is read again after a swap", () => {
     );
     await act(async () => {});
     expect(screen.getByRole("heading", { name: "Cosechaste" })).toBeTruthy();
+  });
+});
+
+describe("landing", () => {
+  it("leads a newcomer to sign up", async () => {
+    open("/");
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/planta\s*tu plata/i);
+    await user.click(screen.getByRole("link", { name: /planta tu primera semilla/i }));
+    expect(location.pathname).toBe("/entrar");
+    expect(await screen.findByRole("button", { name: /crear mi jardín con passkey/i })).toBeTruthy();
+  });
+
+  it("stays open for a returning user and leads to their garden", async () => {
+    open("/", fakeWallet(ACCOUNT));
+    const enter = await screen.findByRole("link", { name: /ir a mi jardín/i });
+    expect(location.pathname).toBe("/");
+    await user.click(enter);
+    expect(location.pathname).toBe("/jardin");
+  });
+
+  it("draws the state that is picked, with its number", async () => {
+    open("/");
+    await user.click(screen.getByRole("button", { name: /podrida/i }));
+    expect(screen.getByRole("img", { name: "Margarita: Podrida" })).toBeTruthy();
+    expect(screen.getByTestId("stage-change").textContent).toBe("−27,0 %");
+  });
+
+  it("opens the demo garden", async () => {
+    open("/");
+    await user.click(screen.getByRole("button", { name: /ver jardín de ejemplo/i }));
+    expect(screen.getByText(/demostración: estos datos son inventados/i)).toBeTruthy();
   });
 });

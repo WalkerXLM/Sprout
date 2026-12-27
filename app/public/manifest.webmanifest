@@ -4,7 +4,7 @@
   "description": "Un jardín propio en Stellar Testnet.",
   "lang": "es-CL",
   "id": "/",
-  "start_url": "/",
+  "start_url": "/jardin",
   "scope": "/",
   "display": "standalone",
   "background_color": "#efe8d8",

@@ -7,6 +7,7 @@ import { navigate, usePath } from "./router";
 import { Fund } from "./screens/Fund";
 import { Garden, PlantPage } from "./screens/Garden";
 import { History } from "./screens/History";
+import { Landing } from "./screens/Landing";
 import { Onboarding } from "./screens/Onboarding";
 import { Swap } from "./screens/Swap";
 import { Button, Header, PriceBand } from "./ui";
@@ -22,6 +23,7 @@ export interface Balances {
 
 const VIEW_KEY = "sprout:view";
 const TITLES: Record<string, string> = {
+  entrar: "Crea tu jardín",
   jardin: "Tu jardín",
   historial: "Historial",
   plantar: "Planta una semilla",
@@ -89,12 +91,12 @@ export function App({ loadWallet }: { loadWallet: () => Promise<Wallet> }) {
     navigate("/jardin");
   };
 
-  // Someone who already has a garden lands in it.
+  // Someone who already has a garden does not sign up again.
   const landed = useRef(false);
   useEffect(() => {
     if (landed.current || walletStatus === "loading") return;
     landed.current = true;
-    if (source && page === "") navigate("/jardin");
+    if (source && page === "entrar") navigate("/jardin");
   });
 
   const main = useRef<HTMLElement>(null);
@@ -125,7 +127,7 @@ export function App({ loadWallet }: { loadWallet: () => Promise<Wallet> }) {
     onDone: afterSwap,
     onFailed: () => refreshBalances().catch(() => {}),
   };
-  const waiting = !source && walletStatus === "loading" && page !== "";
+  const waiting = !source && walletStatus === "loading" && page !== "entrar";
   const plant = plants.find(({ id }) => id === param);
 
   let screen;
@@ -171,6 +173,21 @@ export function App({ loadWallet }: { loadWallet: () => Promise<Wallet> }) {
     );
   }
 
+  if (page === "") {
+    return (
+      <>
+        <a className="skip" href="#main">
+          Saltar al contenido
+        </a>
+        <Landing
+          hasGarden={Boolean(source)}
+          onDemo={() => visit({ kind: "demo" })}
+          band={<PriceBand xlm={prices.xlm} />}
+        />
+      </>
+    );
+  }
+
   return (
     <>
       <a className="skip" href="#main">
@@ -182,7 +199,7 @@ export function App({ loadWallet }: { loadWallet: () => Promise<Wallet> }) {
         onLeave={() => {
           localStorage.removeItem(VIEW_KEY);
           setVisiting(null);
-          navigate("/");
+          navigate("/entrar");
         }}
       />
       <PriceBand xlm={prices.xlm} />
@@ -198,7 +215,7 @@ export function App({ loadWallet }: { loadWallet: () => Promise<Wallet> }) {
             onClick={() => {
               localStorage.removeItem(VIEW_KEY);
               setVisiting(null);
-              navigate(own ? "/jardin" : "/");
+              navigate(own ? "/jardin" : "/entrar");
             }}
           >
             Salir

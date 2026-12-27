@@ -25,6 +25,8 @@
 > Sprout runs on **Stellar Testnet only**. Its assets have no real value, and it gives no
 > investment advice.
 
+![Landing page: Planta tu plata, with a blooming daisy](docs/images/landing.png)
+
 ## How it works
 
 1. **Sign up with a passkey.** Your fingerprint, face or PIN controls a Stellar smart account. There is no seed phrase, and Sprout never holds your keys or funds.
@@ -77,8 +79,9 @@ creations. If the sponsor is unavailable, a throwaway testnet account pays inste
 
 ## Status
 
-In development. Sign-up, funding, planting and harvesting work on testnet; they were tested
-in Edge with a virtual passkey, and a test with a real device is pending. Nothing is on npm yet.
+In development. Sign-up, funding, planting and harvesting work on testnet. The whole flow was
+tested in Edge with a virtual passkey, and a [planting](https://stellar.expert/explorer/testnet/tx/a1c13fa44e470faefa5f0429f6d599836f00def666b019c1e6d92907efdd6e54) was signed with a real one.
+Nothing is on npm yet.
 
 Known limits:
 

@@ -315,7 +315,7 @@ function SwapForm({ wallet, walletStatus, demo, balances, price, harvest = false
           {!wallet && walletStatus === "loading" && "Cargando la billetera…"}
           {!wallet && walletStatus !== "loading" && (
             <>
-              Solo puedes plantar y cosechar en tu propio jardín. <Link to="/">Ir al inicio</Link>
+              Solo puedes plantar y cosechar en tu propio jardín. <Link to="/entrar">Crear mi jardín</Link>
             </>
           )}
           {phase === "signing" && "Confirma en tu dispositivo. Después esperamos a que testnet la acepte…"}

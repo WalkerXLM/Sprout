@@ -83,7 +83,7 @@ export function Header({
       }}
     >
       <div className="header__bar">
-        <Link to={source ? "/jardin" : "/"} aria-label="Sprout, inicio" className="header__logo">
+        <Link to="/" aria-label="Sprout, inicio" className="header__logo">
           <Logo full className="only-wide" />
           <Logo className="only-narrow" />
         </Link>
