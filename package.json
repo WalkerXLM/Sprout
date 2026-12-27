@@ -1,11 +1,12 @@
-﻿{
+{
   "name": "sprout",
   "version": "0.1.0",
   "private": true,
   "description": "Self-custody gamified Stellar portfolio: assets grow and wilt with their market price.",
   "type": "module",
   "workspaces": [
-    "packages/*"
+    "packages/*",
+    "app"
   ],
   "license": "MIT",
   "author": "Alan Lopez",
@@ -22,7 +23,7 @@
   },
   "scripts": {
     "build": "npm run build --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
+    "typecheck": "npm run build -w packages/growth -w packages/plants -w packages/wallet && npm run typecheck --workspaces --if-present",
     "test": "npm run test --workspaces --if-present",
     "test:testnet": "npm run test:testnet --workspaces --if-present",
     "verify:reflector": "node verify/reflector-cex.mjs",
