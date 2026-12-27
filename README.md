@@ -18,6 +18,7 @@ testnet dependencies were verified on 2026-12-02 and the evidence is in
 | Testnet USDC | SAC `CBIELTK6…`, issuer `GBBD47IF…`, 7 decimals |
 | Soroswap | Router, factory and aggregator respond; USDC/XLM pool has ~990k USDC |
 | Smart Account Kit | Testnet WASM hash, WebAuthn verifier and Friendbot funding confirmed |
+| Passkey-signed swap | Both directions on testnet, 2026-12-27, with a software passkey |
 | Stellar Channels | Testnet endpoint live; API key required |
 
 Full addresses, prices and raw output: [`docs/testnet-readiness.md`](docs/testnet-readiness.md).
@@ -58,6 +59,7 @@ npm run verify:reflector
 npm run verify:soroswap
 npm run verify:pool
 npm run verify:reserves
+npm run verify:passkey-swap   # creates a testnet account and swaps
 ```
 
 ## Network

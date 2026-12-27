@@ -99,9 +99,29 @@ Source: `smart-account-kit` v0.8.0 testnet deployment manifest.
 | `@creit.tech/stellar-wallets-kit` | 2.8.0 | wallet adapter used by Smart Account Kit |
 | `@openzeppelin/relayer-plugin-channels` | 0.21.1 | Stellar Channels client |
 
+## Passkey-signed swap (2026-12-27)
+
+`npm run verify:passkey-swap` creates a smart account, funds it with Friendbot XLM and
+swaps in both directions through the Soroswap router, called directly without the API.
+
+| Step | Testnet transaction |
+| --- | --- |
+| Smart account `CCNWMFWJ7V4N24YEPHQEPUTSZIKMSIZTIY7M62DIPU6FTJYKLP77OZ26` created | [93f98109…](https://stellar.expert/explorer/testnet/tx/93f98109ae8c3c5549be47987a92c80795979d1e22a8288ecfde2143e454074d) |
+| Funded with XLM | [ad66e941…](https://stellar.expert/explorer/testnet/tx/ad66e941bd7764b72a820d4bec5f6710c0d397f994e380076b26948d4c806d1b) |
+| Harvest: 100 XLM to USDC | [59c6b26a…](https://stellar.expert/explorer/testnet/tx/59c6b26a9c87961e925827a4021e04039f41692e4e08bedd9299fb48f503f6ec) |
+| Plant: 5 USDC to XLM | [3734da1d…](https://stellar.expert/explorer/testnet/tx/3734da1d34fc14c337b23e70da1e10eb467ff25295d50a28204abd068574a73f) |
+
+- The passkey is a software P-256 key answering WebAuthn requests. The contracts verify it
+  like a device passkey, but no person confirmed anything. A device passkey is still to do.
+- The passkey signs the Soroban authorization. A separate Friendbot-funded account pays the
+  network fee, so Stellar Channels was not needed.
+- Lowering the minimum received after signing makes the network refuse the swap.
+- The account checks one context rule per authorized call, so a swap needs two rule ids: one
+  for the router call and one for the token transfer inside it.
+
 ## Not verified yet
 
 - A third catalog asset beyond XLM and USDC.
-- A full end-to-end passkey-signed swap.
+- A swap signed with a passkey held by a real device.
 - A Stellar Channels API key and one sponsored transaction.
 - Soroban RPC event retention on the specific provider used by the app.
