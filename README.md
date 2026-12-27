@@ -35,7 +35,7 @@ arbitrages testnet. Plants therefore grow from the oracle price at planting.
 | Soroswap | Router and factory respond; the router has no `get_aggregator`. The hosted API needs a key, so the app calls the router |
 | Smart Account Kit | Testnet WASM hash, WebAuthn verifier and Friendbot funding confirmed |
 | Passkey-signed swap | Both directions on testnet, 2026-12-27, with a software passkey |
-| Stellar Channels | Testnet endpoint live; API key required |
+| Stellar Channels | Sponsored a sign-up and a planting on testnet, 2026-12-27 |
 
 Full addresses, prices and raw output: [`docs/testnet-readiness.md`](docs/testnet-readiness.md).
 
@@ -44,6 +44,7 @@ Full addresses, prices and raw output: [`docs/testnet-readiness.md`](docs/testne
 ```
 docs/                 testnet readiness and product notes
 packages/growth/      sprout-growth: positions, cost basis, Reflector, plant state
+packages/relay/       Cloudflare Worker that sponsors network fees (not published)
 packages/wallet/      passkey wallet, testnet funding and swaps for the app (not published)
 verify/               reproduction scripts for every testnet check
 ```
