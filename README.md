@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://sprout.walkerxlm.workers.dev"><img src="app/public/og.png" alt="Sprout: your garden on Stellar. Five daisies, from blooming to rotten" width="760"></a>
+  <a href="https://sprout.sproutxlm.workers.dev"><img src="app/public/og.png" alt="Sprout: your garden on Stellar. Five daisies, from blooming to rotten" width="760"></a>
 </p>
 
 <h1 align="center">Sprout</h1>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-  <a href="https://sprout.walkerxlm.workers.dev"><b>Open the app</b></a> ·
+  <a href="https://sprout.sproutxlm.workers.dev"><b>Open the app</b></a> ·
   <a href="https://github.com/WalkerXLM/Sprout/releases">Releases and videos</a> ·
   <a href="docs/testnet-readiness.md">Testnet evidence</a>
 </p>
