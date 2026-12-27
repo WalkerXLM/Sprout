@@ -29,7 +29,8 @@
     "verify:reflector:assets": "node verify/reflector-assets.mjs",
     "verify:soroswap": "node verify/soroswap-testnet.mjs",
     "verify:pool": "node verify/soroswap-pool.mjs",
-    "verify:reserves": "node verify/soroswap-reserves.mjs"
+    "verify:reserves": "node verify/soroswap-reserves.mjs",
+    "verify:passkey-swap": "node verify/passkey-swap.mjs"
   },
   "dependencies": {
     "@creit.tech/stellar-wallets-kit": "^2.8.0",
